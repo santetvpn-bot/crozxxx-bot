@@ -43,5 +43,7 @@ app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("gen", gen))
 print("Bot is running...")
 threading.Thread(target=keep_alive, daemon=True).start()
+import asyncio
+asyncio.set_event_loop(asyncio.new_event_loop())
 app.run_polling()
 
