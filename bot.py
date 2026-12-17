@@ -61,9 +61,11 @@ async def gen(update: Update, context: ContextTypes.DEFAULT_TYPE):
     expired_str = expired.strftime("%d %b %Y")
 
     keys = []
+    secret = int(os.environ.get("SECRET_CODE", "0"))
     for _ in range(jumlah):
-        rand = ''.join(random.choices(string.ascii_uppercase + string.digits, k=12))
-        key = f"CROZXXX-{prefix}-{rand}"
+        date_str = expired.strftime("%Y%m%d")
+        hash_val = (int(prefix) + expired.year*3 + expired.month*7 + expired.day*11 + secret) % 10000
+        key = f"CROZXXX-{prefix}-{date_str}-{hash_val}"
         KEYS[key] = {"id": prefix, "expired": expired_str, "expired_ts": expired.timestamp(), "hari": hari}
         keys.append(f"{key} | Exp: {expired_str}")
     save_keys()
